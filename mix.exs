@@ -5,12 +5,13 @@
 defmodule AshVersioned.MixProject do
   use Mix.Project
 
-  @version "0.2.0"
+  @version "0.3.0"
 
   def project do
     [
       app: :ash_versioned,
-      description: "Versioned resources for Ash. Implements SCD type 2 versioned-with-latest resources.",
+      description:
+        "Versioned resources for Ash. Implements SCD type 2 versioned-with-latest resources.",
       version: @version,
       elixir: "~> 1.18",
       aliases: aliases(),
@@ -26,14 +27,15 @@ defmodule AshVersioned.MixProject do
         plt_add_apps: [:mix],
         plt_local_path: "priv/plts/project",
         plt_core_path: "priv/plts/core"
+      ],
+      hex: [
+        ignore_advisories: hex_ignore_advisories()
       ]
     ]
   end
 
   def application do
-    [
-      extra_applications: [:logger]
-    ]
+    [extra_applications: [:logger]]
   end
 
   def cli do
@@ -54,6 +56,10 @@ defmodule AshVersioned.MixProject do
       ]
     ]
   end
+
+  defp elixirc_paths(:test), do: ["lib", "test/support"]
+  defp elixirc_paths(:dev), do: ["lib", "support"]
+  defp elixirc_paths(_), do: ["lib"]
 
   defp package do
     [
@@ -103,25 +109,23 @@ defmodule AshVersioned.MixProject do
     ]
   end
 
-  defp elixirc_paths(:test), do: ["lib", "test/support"]
-  defp elixirc_paths(:dev), do: ["lib", "support"]
-  defp elixirc_paths(_), do: ["lib"]
-
   defp deps do
     [
       {:ash, "~> 3.20"},
       {:ash_archival, "~> 2.0", optional: true},
       {:ash_postgres, "~> 2.0"},
       {:castore, "~> 1.0", optional: true},
-      {:credo, "~> 1.0", only: [:dev, :test], runtime: false},
+      {:credo, "~> 1.7", runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:excoveralls, "~> 0.18", only: [:test]},
       {:ex_doc, "~> 0.29", only: [:dev, :test], runtime: false},
       {:igniter, "~> 0.5", only: [:dev, :test]},
       {:picosat_elixir, "~> 0.2", only: [:dev, :test]},
       {:quokka, "~> 2.6", only: [:dev, :test], runtime: false},
+      {:sfox_credo, "~> 0.2", only: [:dev, :test], runtime: false},
       {:sobelow, ">= 0.0.0", only: [:dev, :test], runtime: false},
-      {:sourceror, "~> 1.8", only: [:dev, :test]}
+      {:sourceror, "~> 1.8", only: [:dev, :test]},
+      {:usage_rules, "~> 1.3", only: [:dev, :test]}
     ]
   end
 
@@ -140,8 +144,10 @@ defmodule AshVersioned.MixProject do
         "spark.replace_doc_links"
       ],
       credo: "credo --strict",
-      "spark.formatter": "spark.formatter --extensions AshVersioned.Resource,AshVersioned.Relationships",
-      "spark.cheat_sheets": "spark.cheat_sheets --extensions AshVersioned.Resource,AshVersioned.Relationships",
+      "spark.formatter":
+        "spark.formatter --extensions AshVersioned.Resource,AshVersioned.Relationships",
+      "spark.cheat_sheets":
+        "spark.cheat_sheets --extensions AshVersioned.Resource,AshVersioned.Relationships",
       "test.create": "ash.setup",
       "test.migrate": "ash.migrate",
       "test.rollback": "ash.rollback",
@@ -158,5 +164,9 @@ defmodule AshVersioned.MixProject do
       "test.generate_migrations": "ash.codegen --dev",
       "test.check_migrations": "ash.codegen --check"
     ]
+  end
+
+  defp hex_ignore_advisories do
+    []
   end
 end
