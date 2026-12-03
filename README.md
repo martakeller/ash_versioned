@@ -12,8 +12,8 @@
 - issues :: <https://github.com/sfoxhq/ash_versioned/issues>
 
 Resource versioning for Ash using [Slowly Changing Dimension (type 2)][scd2].
-There are multiple approaches to SCD type 2, but AshVersioned uses a version
-number column and a flag indicating the current version.
+There are multiple approaches to SCD type 2, but AshVersioned uses a version-number
+column and a flag indicating the current version.
 
 ## Compared to other approaches
 
